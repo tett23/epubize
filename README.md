@@ -184,7 +184,7 @@ ADR は、行頭が `Status:` の行をちょうど1つ持つ。`adr-guard check
 adr-guard を入れる。[Releases](https://github.com/tett23/adr-guard/releases) のバイナリを PATH に置いてもよい。
 
 ```bash
-cargo install --git https://github.com/tett23/adr-guard --tag v0.13.1
+cargo install --git https://github.com/tett23/adr-guard --tag v0.14.0
 ```
 
 clone した後に一度、git の pre-commit hook を有効にする。adr-guard がないと、hook はコミットを拒否する。
