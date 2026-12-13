@@ -1,6 +1,6 @@
 # ADR 0041: adr-guard を v0.13.1 に上げ、ADR のステータスの行を新形式に移す
 
-Status: accepted
+Status: superseded [{"part":"adr-guard の版","by":["docs/adr/0042-update-adr-guard-to-v0.14.0.md"]}]
 
 ## 文脈
 

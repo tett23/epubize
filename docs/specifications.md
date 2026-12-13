@@ -366,7 +366,7 @@ epub-builder の [ADR 0019](https://github.com/tett23/epub-builder/blob/main/doc
 ## 14. 開発
 
 - 検査とテストは README の「開発」にある。フロントエンドは Biome、vitest、Playwright（Tauri のコマンドとイベントを偽物に差し替えて Vite の開発サーバーに対して動かす）、Rust は rustfmt、clippy、cargo test で行う（[ADR 0022](adr/0022-development-infrastructure.md)）
-- CI は `main` への push と pull request で、ADR、Frontend、E2E、Tauri（ubuntu-24.04 と macos-15）のジョブを並列に動かす。ADR のジョブは、adr-guard の composite action（`tett23/adr-guard@v0.13.1`）で、範囲のコミットを `check-range --allow-status --allow-links` で検査し、`links` でリンクのない ADR の参照を、`check-status` でステータスの行の数を、`check-numbers` で同じディレクトリの ADR の番号の重複を検査する（[ADR 0035](adr/0035-use-external-adr-guard.md)、[ADR 0036](adr/0036-adr-guard-v0-8-0.md)、[ADR 0037](adr/0037-adr-guard-v0-8-1.md)、[ADR 0038](adr/0038-adr-guard-v0-8-2.md)、[ADR 0039](adr/0039-adr-guard-v0-8-3.md)、[ADR 0040](adr/0040-adr-guard-v0-10-0.md)、[ADR 0041](adr/0041-adr-guard-v0-13-1.md)）。pre-commit hook と CI の `check-range` は、ADR のステータスの状態遷移も検査する（[ADR 0041](adr/0041-adr-guard-v0-13-1.md)）
+- CI は `main` への push と pull request で、ADR、Frontend、E2E、Tauri（ubuntu-24.04 と macos-15）のジョブを並列に動かす。ADR のジョブは、adr-guard の composite action（`tett23/adr-guard@v0.14.0`）で、範囲のコミットを `check-range --allow-status --allow-links` で検査し、`links` でリンクのない ADR の参照を、`check-status` でステータスの行の数を、`check-numbers` で同じディレクトリの ADR の番号の重複を検査する（[ADR 0042](adr/0042-update-adr-guard-to-v0.14.0.md)、[ADR 0035](adr/0035-use-external-adr-guard.md)、[ADR 0036](adr/0036-adr-guard-v0-8-0.md)、[ADR 0037](adr/0037-adr-guard-v0-8-1.md)、[ADR 0038](adr/0038-adr-guard-v0-8-2.md)、[ADR 0039](adr/0039-adr-guard-v0-8-3.md)、[ADR 0040](adr/0040-adr-guard-v0-10-0.md)、[ADR 0041](adr/0041-adr-guard-v0-13-1.md)）。pre-commit hook と CI の `check-range` は、ADR のステータスの状態遷移も検査する（[ADR 0041](adr/0041-adr-guard-v0-13-1.md)）
 - `v` で始まるタグを push すると、macOS 向けの `.app` と `.dmg` を作り、下書きの GitHub Release に添付する（署名なし）
 - コミット済みの ADR は、`Status:` の行とリンクだけの変更（リンクの追加・削除・リンク先の変更。リンクのテキストの変更は含まない）を除いて変更できない。[adr-guard](https://github.com/tett23/adr-guard) を git の pre-commit hook（`adr-guard pre-commit --allow-status --allow-links`）と CI で使って強制する。Claude Code の hook は、リポジトリではなく利用者の全体の設定に置く（[ADR 0002](adr/0002-immutable-adrs.md)、[ADR 0035](adr/0035-use-external-adr-guard.md)、[ADR 0038](adr/0038-adr-guard-v0-8-2.md)）
 - ADR は、行頭が `Status:` の行をちょうど1つ持つ。無い ADR と2つ以上ある ADR は、pre-commit hook と CI の `check-status` で拒否する（[ADR 0036](adr/0036-adr-guard-v0-8-0.md)）
@@ -426,5 +426,6 @@ ADR を破棄したときは、破棄した経緯と理由をこの節に書き�
 | 0038 | [ADR 0039](adr/0039-adr-guard-v0-8-3.md) | adr-guard の版（v0.8.2） |
 | 0039 | [ADR 0040](adr/0040-adr-guard-v0-10-0.md) | adr-guard の版（v0.8.3） |
 | 0040 | [ADR 0041](adr/0041-adr-guard-v0-13-1.md) | adr-guard の版（v0.10.0） |
+| 0041 | [ADR 0042](adr/0042-update-adr-guard-to-v0.14.0.md) | adr-guard の版（v0.13.1） |
 
 破棄した ADR はない。
